@@ -37,3 +37,6 @@ CATATAN
 
 link php myadmin start di terminal bosku
 Start-Process "http://localhost/phpmyadmin"
+
+
+kontol
