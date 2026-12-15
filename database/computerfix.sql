@@ -50,20 +50,36 @@ CREATE TABLE bookings (
   catatan VARCHAR(500) NOT NULL DEFAULT '',
   tanggal DATE NOT NULL,
   jam TIME NOT NULL,
-  slot_kunci VARCHAR(20) NULL UNIQUE,
   subtotal DECIMAL(12,2) NOT NULL DEFAULT 0,
   biaya_booking DECIMAL(12,2) NOT NULL DEFAULT 0,
   total DECIMAL(12,2) NOT NULL DEFAULT 0,
-  status ENUM('dibayar','dikonfirmasi','selesai','dibatalkan') NOT NULL DEFAULT 'dibayar',
+
+  status ENUM('dibayar','dikonfirmasi','selesai','dibatalkan')
+    NOT NULL DEFAULT 'dibayar',
+
+  slot_kunci VARCHAR(20)
+    GENERATED ALWAYS AS (
+      CASE
+        WHEN status <> 'dibatalkan'
+        THEN CONCAT(tanggal, ' ', jam)
+        ELSE NULL
+      END
+    ) STORED,
+
   dibayar_pada DATETIME NOT NULL,
   dikonfirmasi_pada DATETIME NULL,
   selesai_pada DATETIME NULL,
   dibatalkan_pada DATETIME NULL,
   dibatalkan_oleh INT UNSIGNED NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
   KEY idx_user (user_id),
   KEY idx_status (status),
-  CONSTRAINT fk_booking_user FOREIGN KEY (user_id) REFERENCES users (id)
+  UNIQUE KEY uq_slot_kunci (slot_kunci),
+
+  CONSTRAINT fk_booking_user
+    FOREIGN KEY (user_id) REFERENCES users (id)
+
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE booking_items (
