@@ -39,4 +39,13 @@ link php myadmin start di terminal bosku
 Start-Process "http://localhost/phpmyadmin"
 
 
-kontol
+sesudah MENGEDIT
+git add .
+git commit -m "tulis singkat apa yang diubah"
+git push
+
+SEBELUM MENGEDIT
+
+cd C:\xampp\htdocs\computerfix
+git pull
+
