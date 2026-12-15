@@ -1,0 +1,27 @@
+<?php
+// Data awal produk (23 item). Dipakai koneksi.php untuk mengisi tabel products saat masih kosong.
+return [
+    ['cpu-01', 'Intel Core i3-10400', 'Prosesor', 1450000, 9, 'Prosesor Intel Core i3 generasi ke-10 untuk PC harian', 'image/intel-i3-10400.png'],
+    ['cpu-02', 'Intel Core i5-10400', 'Prosesor', 2250000, 8, 'Prosesor Intel Core i5 generasi ke-10, 6 core', 'image/intel-i5-10400.png'],
+    ['cpu-03', 'Intel Core i7-13700K', 'Prosesor', 6250000, 4, 'Prosesor Intel Core i7 unlocked untuk gaming dan kerja berat', 'image/intel-i7-13700k.png'],
+    ['cpu-04', 'Intel Core i9-13900K', 'Prosesor', 8950000, 3, 'Prosesor Intel Core i9 unlocked performa tertinggi', 'image/intel-i9-13900k.png'],
+    ['cpu-05', 'AMD Ryzen 3', 'Prosesor', 1350000, 10, 'Prosesor AMD Ryzen 3 dengan Radeon Graphics', 'image/ryzen-3.png'],
+    ['cpu-06', 'AMD Ryzen 5', 'Prosesor', 2650000, 7, 'Prosesor AMD Ryzen 5 untuk gaming dan multitasking', 'image/ryzen-5.png'],
+    ['cpu-07', 'AMD Ryzen 7', 'Prosesor', 4250000, 5, 'Prosesor AMD Ryzen 7 untuk kreator dan gamer', 'image/ryzen-7.png'],
+    ['cpu-08', 'AMD Ryzen 9', 'Prosesor', 7950000, 3, 'Prosesor AMD Ryzen 9 kelas enthusiast', 'image/ryzen-9.png'],
+    ['gpu-01', 'Gigabyte GeForce RTX 3050', 'Grafis', 3250000, 5, 'Kartu grafis Gigabyte RTX 3050 untuk gaming Full HD', 'image/rtx3050.png'],
+    ['gpu-02', 'ASUS Dual GeForce RTX 4050', 'Grafis', 4850000, 4, 'Kartu grafis ASUS Dual dengan pendingin dua kipas', 'image/rtx4050.png'],
+    ['gpu-03', 'ASUS Dual GeForce RTX 2060 OC 12GB', 'Grafis', 3950000, 3, 'Kartu grafis ASUS Dual OC Edition dengan VRAM 12GB', 'image/s-l500.jpg'],
+    ['ram-01', 'RAM DDR4 4GB', 'Memori', 150000, 18, 'Memori untuk PC kompatibel, cocok untuk upgrade ringan', 'image/ram4gb.png'],
+    ['ram-02', 'RAM DDR4 8GB', 'Memori', 280000, 15, 'Memori untuk PC kompatibel', 'image/ram8gb.png'],
+    ['ram-03', 'RAM DDR4 16GB', 'Memori', 490000, 10, 'Kapasitas memori lebih besar', 'image/ram16gb.png'],
+    ['ssd-01', 'SSD NVMe 256GB', 'Penyimpanan', 350000, 12, 'Penyimpanan cepat untuk sistem', 'image/ssd256.png'],
+    ['ssd-02', 'SSD NVMe 512GB', 'Penyimpanan', 620000, 7, 'Penyimpanan cepat berkapasitas besar', 'image/ssd512.png'],
+    ['hdd-01', 'HDD 1TB', 'Penyimpanan', 650000, 6, 'Penyimpanan data berkapasitas besar', 'image/hdd1tb.png'],
+    ['bat-01', 'Baterai Laptop ASUS', 'Laptop', 450000, 4, 'Pastikan model cocok dengan laptop', 'image/batteraiasustuf.jpg'],
+    ['key-01', 'Keyboard Mechanical Compact', 'Periferal', 325000, 14, 'Keyboard mechanical ukuran ringkas dengan keycap dua warna', 'image/keyboard.png'],
+    ['key-02', 'Keyboard Mechanical Retro', 'Periferal', 375000, 9, 'Keyboard mechanical bergaya retro', 'image/images.jpg'],
+    ['mouse-01', 'Mouse Gaming Vortex ONI R1', 'Periferal', 285000, 20, 'Mouse gaming wireless dengan tiga mode koneksi', 'image/mouseonir1.jpg'],
+    ['mon-01', 'Monitor Samsung QLED Gaming Curved', 'Periferal', 5450000, 3, 'Monitor gaming layar lengkung QLED', 'image/gamingmonitor.png'],
+    ['mon-02', 'Monitor Curved Gaming', 'Periferal', 1850000, 5, 'Monitor layar lengkung untuk PC desktop', 'image/monitoramoled.png'],
+];

@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Servis | ComputerFix</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/theme.css?v=2">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body class="app-page">
+<header>
+        <nav class="navbar">
+
+            <a href="../LANDING%20PAGE/index.html" class="logo" aria-label="ComputerFix">
+                <span class="logo-mark">C</span>
+                <span class="logo-text">Computer<span>Fix</span></span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="../LANDING%20PAGE/index.html">Home</a></li>
+                <li><a href="../SPAREPART%20PAGE/index.html">Sparepart</a></li>
+                <li><a href="../KERANJANG%20PAGE/index.html">Keranjang <span id="cartCount" class="cart-count">0</span></a></li>
+                <li><a href="../HISTORI%20PAGE/index.html">Histori</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="../LOGIN%20PAGE/login.html" class="nav-login">Login</a>
+                <a href="../BOOKING%20PAGE/index.html" class="nav-button">Booking Servis</a>
+            </div>
+
+        </nav>
+    </header>
+
+<section class="page-hero">
+        <div class="page-hero-inner">
+        <span class="eyebrow">BOOKING APPOINTMENT</span>
+        <h1>Atur Jadwal <span>Kunjunganmu.</span></h1>
+        <p>Pilih tanggal dan waktu yang sesuai. Kami tunggu kedatanganmu di ComputerFix.</p>
+    </div>
+    </section>
+
+<main class="container">
+
+    <div class="booking-layout">
+        <section class="booking-panel">
+            <div class="step-heading">
+                <span class="step-number">01</span>
+                <div>
+                    <h2>Pilih Tanggal</h2>
+                    <p>Pelayanan tersedia Senin sampai Jumat.</p>
+                </div>
+            </div>
+
+            <label for="bookingDate">Tanggal kunjungan</label>
+            <input type="date" id="bookingDate" required>
+            <p class="field-note" id="dateNote">Pilih tanggal kunjungan terlebih dahulu.</p>
+
+            <div class="step-heading time-heading">
+                <span class="step-number">02</span>
+                <div>
+                    <h2>Pilih Jam</h2>
+                    <p>Jam layanan 08.00–20.00.</p>
+                </div>
+            </div>
+
+            <div class="time-grid" id="timeGrid"></div>
+            <p class="field-note" id="timeNote">Pilih tanggal untuk melihat slot yang tersedia.</p>
+
+            <div class="customer-fields">
+                <div class="step-heading">
+                    <span class="step-number">03</span>
+                    <div>
+                        <h2>Data Pelanggan</h2>
+                        <p>Isi data untuk keperluan booking.</p>
+                    </div>
+                </div>
+
+                <label for="customerName">Nama lengkap</label>
+                <input type="text" id="customerName" placeholder="Masukkan nama lengkap" maxlength="80" required>
+
+                <label for="customerPhone">Nomor HP</label>
+                <input type="tel" id="customerPhone" placeholder="Contoh: 081234567890" maxlength="20" required>
+
+                <label for="bookingNote">Catatan (opsional)</label>
+                <textarea id="bookingNote" rows="3" maxlength="500"
+                    placeholder="Contoh: ingin memasang RAM atau memeriksa laptop"></textarea>
+            </div>
+
+            <button type="button" class="btn btn-primary full-width" id="confirmButton">
+                Konfirmasi Booking →
+            </button>
+            <p class="demo-warning">
+                Kamu perlu login untuk melanjutkan. Jadwal dan stok baru terkunci setelah pembayaran berhasil.
+            </p>
+        </section>
+
+        <aside class="summary-panel">
+            <h2>Ringkasan Booking</h2>
+            <div class="summary-date">
+                <span class="calendar-icon">▦</span>
+                <div>
+                    <small>Tanggal kunjungan</small>
+                    <strong id="summaryDate">Belum dipilih</strong>
+                </div>
+            </div>
+            <div class="summary-row">
+                <span>Jam</span>
+                <strong id="summaryTime">Belum dipilih</strong>
+            </div>
+            <div class="summary-row">
+                <span>Jumlah sparepart</span>
+                <strong id="summaryQuantity">0 unit</strong>
+            </div>
+            <div class="summary-row">
+                <span>Subtotal sparepart</span>
+                <strong id="summaryTotal">Rp0</strong>
+            </div>
+
+            <div class="summary-items">
+                <h3>Barang yang dibawa</h3>
+                <div id="summaryItems"></div>
+            </div>
+
+            <a href="../KERANJANG%20PAGE/index.html" class="back-link">← Kembali ke keranjang</a>
+        </aside>
+    </div>
+
+</main>
+
+<footer>
+
+        <div class="footer-logo">
+            <span>Computer</span>Fix
+        </div>
+
+        <p>© 2026 ComputerFix. All Rights Reserved.</p>
+
+    </footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../assets/auth.js"></script>
+<script src="script.js?v=4"></script>
+</body>
+</html>

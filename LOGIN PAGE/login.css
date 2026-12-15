@@ -1,0 +1,237 @@
+/* =========================================================
+   LOGIN PAGE - gaya dasar ada di ../assets/theme.css
+   ========================================================= */
+
+body {
+    background:
+        radial-gradient(600px 380px at 85% 0%, rgba(79, 93, 240, .35), transparent 70%),
+        radial-gradient(520px 340px at 0% 100%, rgba(47, 91, 234, .25), transparent 70%),
+        var(--bg-dark);
+}
+
+.container {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.box-login {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    padding: 44px 40px 36px;
+    border-radius: 6px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, .5);
+}
+
+.box-login::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.title {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.name1,
+.name2 {
+    display: inline-block;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+}
+
+.name1 {
+    color: var(--ink);
+}
+
+.name2 {
+    color: var(--accent);
+}
+
+.subtitle {
+    text-align: center;
+    margin-top: 2px;
+    margin-bottom: 28px;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.box-login h2 {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.login-text {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    margin: 0 0 7px;
+}
+
+.login-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 4px 0 22px;
+    font-size: 12.5px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.remember input {
+    accent-color: var(--accent);
+}
+
+.login-option a {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.login-option a:hover,
+.register-text a:hover {
+    text-decoration: underline;
+}
+
+.box-login button[type="submit"] {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+.box-login button[type="submit"]:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(47, 91, 234, .35);
+}
+
+.register-text {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.register-text a {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.title {
+    text-decoration: none;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 4px;
+    margin-bottom: 18px;
+    background: var(--bg-soft);
+    border-radius: var(--radius);
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.auth-tab.active {
+    background: #fff;
+    color: var(--accent);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+
+.form-message {
+    margin-bottom: 16px;
+    padding: 11px 14px;
+    border-radius: var(--radius);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.form-message[hidden] {
+    display: none;
+}
+
+.form-message.error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.form-message.ok {
+    background: var(--ok-soft);
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+form[hidden] {
+    display: none;
+}
+
+.box-login button[type="submit"]:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+@media (max-width: 480px) {
+    .box-login {
+        padding: 34px 24px 28px;
+    }
+
+    .name1,
+    .name2 {
+        font-size: 25px;
+    }
+}

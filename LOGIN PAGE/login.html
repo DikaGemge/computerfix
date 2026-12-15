@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComputerFix - Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/theme.css?v=2">
+    <link rel="stylesheet" href="login.css?v=3">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="box-login">
+
+            <a class="title" href="../LANDING%20PAGE/index.html" aria-label="Ke halaman utama">
+                <div class="name1">Computer</div>
+                <div class="name2">Fix</div>
+            </a>
+
+            <p class="subtitle">Solusi Komputer Anda</p>
+
+            <div class="auth-tabs" role="tablist">
+                <button type="button" class="auth-tab active" id="tabLogin" role="tab">Login</button>
+                <button type="button" class="auth-tab" id="tabDaftar" role="tab">Daftar</button>
+            </div>
+
+            <p class="login-text" id="introText">
+                Silakan masuk untuk melanjutkan
+            </p>
+
+            <p class="form-message" id="formMessage" role="alert" hidden></p>
+
+            <!-- ============ FORM LOGIN ============ -->
+            <form id="loginForm" novalidate>
+
+                <div class="input-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" autocomplete="email" placeholder="Masukkan email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Masukkan password" required>
+                </div>
+
+                <button type="submit" id="loginButton">
+                    Login
+                </button>
+
+            </form>
+
+            <!-- ============ FORM DAFTAR ============ -->
+            <form id="daftarForm" novalidate hidden>
+
+                <div class="input-group">
+                    <label for="daftarNama">Nama</label>
+                    <input type="text" id="daftarNama" autocomplete="name" maxlength="100" placeholder="Masukkan nama lengkap" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="daftarEmail">Email</label>
+                    <input type="email" id="daftarEmail" autocomplete="email" maxlength="150" placeholder="Masukkan email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="daftarPassword">Password</label>
+                    <input type="password" id="daftarPassword" autocomplete="new-password" placeholder="Minimal 6 karakter" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="daftarPassword2">Ulangi password</label>
+                    <input type="password" id="daftarPassword2" autocomplete="new-password" placeholder="Ketik ulang password" required>
+                </div>
+
+                <button type="submit" id="daftarButton">
+                    Buat Akun
+                </button>
+
+            </form>
+
+            <p class="register-text" id="switchText">
+                Belum punya akun?
+                <a href="#" id="switchLink">Daftar sekarang</a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="login.js?v=2"></script>
+</body>
+
+</html>

@@ -1,0 +1,306 @@
+/* =========================================================
+   PAYMENT PAGE - gaya dasar ada di ../assets/theme.css
+   ========================================================= */
+
+.pay-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.pay-layout[hidden],
+.qris-card[hidden],
+.ewallet-card[hidden] {
+    display: none;
+}
+
+/* ---------- kartu QRIS (tetap putih, header merah = warna resmi QRIS) ---------- */
+
+.qris-card {
+    background: #fff;
+    color: #111;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.qris-top {
+    background: #e11d2e;
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.qris-logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.qris-sub {
+    font-size: 11px;
+    opacity: .9;
+}
+
+.qris-body {
+    padding: 22px 22px 26px;
+    text-align: center;
+}
+
+.qris-body h2 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+.nmid {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 14px;
+}
+
+.qr-frame {
+    width: 260px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    padding: 10px;
+    border: 2px solid #111;
+    border-radius: 8px;
+    background: #fff;
+}
+
+#qrBox,
+#qrBox svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.qr-demo {
+    font-size: 11px;
+    color: #b45309;
+    margin: 10px 0 14px;
+}
+
+.amount-box {
+    background: var(--bg-soft);
+    border-radius: var(--radius);
+    padding: 12px;
+    text-align: center;
+}
+
+.amount-box small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.amount-box strong {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+}
+
+.timer-box {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.timer-box strong {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- rincian tagihan ---------- */
+
+.total-row {
+    border-bottom: 0;
+    font-size: 15px;
+}
+
+.total-row strong {
+    color: var(--accent);
+    font-size: 20px;
+}
+
+.how-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 22px 0 8px;
+}
+
+.how-list {
+    color: var(--muted);
+    font-size: 12.5px;
+    padding-left: 18px;
+}
+
+.how-list li {
+    margin-bottom: 4px;
+}
+
+.detail-panel .full-width {
+    margin-top: 20px;
+}
+
+.detail-panel .btn-ghost.full-width {
+    margin-top: 10px;
+}
+
+/* ---------- pilihan metode & e-wallet ---------- */
+
+.method-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 10px 0 18px;
+}
+
+.method-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 500;
+    transition: border-color .15s, background .15s;
+}
+
+.method-item:hover {
+    border-color: #c4cbe0;
+}
+
+.method-item:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.method-item input {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    margin: 0;
+    flex: none;
+}
+
+.method-item b {
+    font-size: .85rem;
+    margin-left: auto;
+}
+
+.pay-logo {
+    display: inline-block;
+    min-width: 64px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: .72rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.pay-logo.qris { background: #e11d48; }
+.pay-logo.dana { background: #118eea; }
+.pay-logo.gopay { background: #00aa13; }
+.pay-logo.shopeepay { background: #ee4d2d; }
+
+.method-item .pay-logo {
+    min-width: 0;
+    font-size: .68rem;
+    flex: none;
+}
+
+.ewallet-card {
+    align-self: start;
+}
+
+.ewallet-card .pay-logo {
+    font-size: .9rem;
+    padding: 8px 16px;
+}
+
+.ewallet-card h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 14px 0 4px;
+}
+
+.ew-sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.ewallet-card .amount-box,
+.ewallet-card .timer-box {
+    margin-top: 16px;
+}
+
+.ewallet-card .qr-demo {
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .pay-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .method-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- latar gelap menyatu dengan hero & footer ---------- */
+body.pay-page {
+    background: var(--bg-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body.pay-page main.container {
+    flex: 1;
+    width: 100%;
+    background: transparent;
+}
+
+body.pay-page .page-hero {
+    padding-bottom: 8px;
+}
+
+/* pesan status (waktu habis / tidak ditemukan) ikut tema gelap */
+body.pay-page .state-message {
+    background: var(--bg-dark-2);
+    color: #b4b4bd;
+    border: 1px solid rgba(255, 255, 255, .08);
+    box-shadow: none;
+}
+
+body.pay-page .state-message a {
+    color: var(--accent-light);
+}
+
+body.pay-page .toast {
+    background: #26262b;
+    border: 1px solid rgba(255, 255, 255, .12);
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran | ComputerFix</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/theme.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body class="app-page pay-page">
+<header>
+        <nav class="navbar">
+
+            <a href="../LANDING%20PAGE/index.html" class="logo" aria-label="ComputerFix">
+                <span class="logo-mark">C</span>
+                <span class="logo-text">Computer<span>Fix</span></span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="../LANDING%20PAGE/index.html">Home</a></li>
+                <li><a href="../SPAREPART%20PAGE/index.html">Sparepart</a></li>
+                <li><a href="../KERANJANG%20PAGE/index.html">Keranjang</a></li>
+                <li><a href="../HISTORI%20PAGE/index.html">Histori</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="../LOGIN%20PAGE/login.html" class="nav-login">Login</a>
+                <a href="../BOOKING%20PAGE/index.html" class="nav-button">Booking Servis</a>
+            </div>
+
+        </nav>
+    </header>
+
+<section class="page-hero">
+        <div class="page-hero-inner">
+        <span class="eyebrow">PEMBAYARAN</span>
+        <h1>Selesaikan <span>Pembayaran.</span></h1>
+        <p>Pilih metode pembayaran. Jadwal dan stok baru terkunci setelah pembayaran berhasil.</p>
+    </div>
+    </section>
+
+<main class="container">
+
+    <p class="state-message" id="stateMessage" hidden></p>
+
+    <div class="pay-layout" id="payLayout" hidden>
+        <!-- KARTU QRIS -->
+        <section class="qris-card" id="qrisCard">
+            <div class="qris-top">
+                <span class="qris-logo">QRIS</span>
+                <span class="qris-sub">QR Code Standar Pembayaran Nasional</span>
+            </div>
+
+            <div class="qris-body">
+                <h2 id="merchantName">COMPUTERFIX</h2>
+                <p class="nmid">NMID : <span id="nmid">-</span></p>
+
+                <div class="qr-frame">
+                    <div id="qrBox" aria-label="Kode QRIS"></div>
+                </div>
+
+                <p class="qr-demo">QR simulasi untuk prototype — tidak dapat dibayar sungguhan.</p>
+
+                <div class="amount-box">
+                    <small>Total pembayaran</small>
+                    <strong id="amount">Rp0</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- KARTU E-WALLET -->
+        <section class="ewallet-card" id="ewalletCard" hidden>
+            <span class="pay-logo" id="ewLogo">DANA</span>
+            <h2 id="ewTitle">Bayar dengan DANA</h2>
+            <p class="ew-sub">Masukkan nomor HP yang terdaftar di <b id="ewName">DANA</b>.</p>
+
+            <label for="ewPhone">Nomor HP</label>
+            <input type="tel" id="ewPhone" placeholder="Contoh: 081234567890" maxlength="20" inputmode="tel">
+
+            <div class="amount-box">
+                <small>Total pembayaran</small>
+                <strong id="amount2">Rp0</strong>
+            </div>
+
+            <p class="qr-demo">Simulasi untuk prototype — tidak ada uang yang dipotong.</p>
+        </section>
+
+        <!-- RINCIAN + AKSI -->
+        <aside class="detail-panel">
+            <h2>Rincian Tagihan</h2>
+
+            <div class="summary-row"><span>Kode booking</span><strong id="dKode">-</strong></div>
+            <div class="summary-row"><span>Atas nama</span><strong id="dNama">-</strong></div>
+            <div class="summary-row"><span>Jadwal</span><strong id="dJadwal">-</strong></div>
+
+            <div class="summary-items">
+                <h3>Pesanan</h3>
+                <div id="dItems"></div>
+                <div class="summary-item"><span>Biaya booking</span><strong id="dBiaya">Rp0</strong></div>
+            </div>
+
+            <div class="summary-row total-row"><span>Total</span><strong id="dTotal">Rp0</strong></div>
+
+            <h3 class="how-title">Metode pembayaran</h3>
+            <div class="method-list" id="methodList">
+                <label class="method-item"><input type="radio" name="metode" value="qris" checked><span class="pay-logo qris">QRIS</span><b>QRIS</b></label>
+                <label class="method-item"><input type="radio" name="metode" value="dana"><span class="pay-logo dana">DANA</span><b>DANA</b></label>
+                <label class="method-item"><input type="radio" name="metode" value="gopay"><span class="pay-logo gopay">GoPay</span><b>GoPay</b></label>
+                <label class="method-item"><input type="radio" name="metode" value="shopeepay"><span class="pay-logo shopeepay">ShopeePay</span><b>ShopeePay</b></label>
+            </div>
+
+            <h3 class="how-title">Cara membayar</h3>
+            <ol class="how-list" id="howList"></ol>
+
+            <button type="button" class="btn btn-primary full-width" id="payButton">Saya Sudah Bayar</button>
+            <a class="btn btn-ghost full-width" id="backLink" href="../BOOKING%20PAGE/index.html">← Ubah jadwal / pesanan</a>
+        </aside>
+    </div>
+
+    <!-- SUKSES -->
+    <section class="success-panel" id="successPanel" hidden>
+        <div class="success-icon">✓</div>
+        <h2>Pembayaran Berhasil!</h2>
+        <p id="successText">Terima kasih. Booking kamu sudah tercatat.</p>
+        <div class="booking-code" id="successCode"></div>
+        <p class="success-note" id="successMethod"></p>
+        <p class="success-note">Pembayaran diterima. Booking kamu menunggu konfirmasi admin.</p>
+        <a href="../HISTORI%20PAGE/index.html" class="btn btn-primary">Lihat Histori</a>
+    </section>
+</main>
+
+<footer>
+
+        <div class="footer-logo">
+            <span>Computer</span>Fix
+        </div>
+
+        <p>© 2026 ComputerFix. All Rights Reserved.</p>
+
+    </footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="../assets/auth.js"></script>
+<script src="script.js?v=4"></script>
+</body>
+</html>

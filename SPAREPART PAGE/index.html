@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sparepart | ComputerFix</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/theme.css?v=2">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body class="app-page">
+<header>
+        <nav class="navbar">
+
+            <a href="../LANDING%20PAGE/index.html" class="logo" aria-label="ComputerFix">
+                <span class="logo-mark">C</span>
+                <span class="logo-text">Computer<span>Fix</span></span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="../LANDING%20PAGE/index.html">Home</a></li>
+                <li><a href="../SPAREPART%20PAGE/index.html" class="active">Sparepart</a></li>
+                <li><a href="../KERANJANG%20PAGE/index.html">Keranjang <span id="cartCount" class="cart-count">0</span></a></li>
+                <li><a href="../HISTORI%20PAGE/index.html">Histori</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="../LOGIN%20PAGE/login.html" class="nav-login">Login</a>
+                <a href="../BOOKING%20PAGE/index.html" class="nav-button">Booking Servis</a>
+            </div>
+
+        </nav>
+    </header>
+
+<main>
+    <section class="page-hero">
+        <div class="page-hero-inner">
+        <span class="eyebrow">COMPUTERFIX STORE</span>
+        <h1>Temukan Sparepart<br><span>yang Kamu Butuhkan.</span></h1>
+        <p>Cari komponen PC dan laptop, cek stok, lalu masukkan barang ke keranjang.</p>
+        <div class="search-box">
+            <span>⌕</span>
+            <input type="search" id="searchInput" placeholder="Cari CPU, RAM, baterai laptop...">
+        </div>
+    </div>
+    </section>
+
+    <section class="catalog">
+        <div class="catalog-heading">
+            <div>
+                <h2>Katalog Sparepart</h2>
+                <p id="resultCount">Menampilkan semua produk</p>
+            </div>
+            <select id="sortSelect" aria-label="Urutkan produk">
+                <option value="default">Urutan default</option>
+                <option value="low">Harga terendah</option>
+                <option value="high">Harga tertinggi</option>
+                <option value="name">Nama A–Z</option>
+            </select>
+        </div>
+
+        <div class="filters" id="categoryFilters">
+            <button class="filter active" data-category="Semua">Semua</button>
+            <button class="filter" data-category="Prosesor">Prosesor</button>
+            <button class="filter" data-category="Grafis">Kartu Grafis</button>
+            <button class="filter" data-category="Memori">RAM</button>
+            <button class="filter" data-category="Penyimpanan">Penyimpanan</button>
+            <button class="filter" data-category="Laptop">Sparepart Laptop</button>
+            <button class="filter" data-category="Periferal">Periferal</button>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-result" id="emptyResult" hidden>
+            <h3>Produk tidak ditemukan</h3>
+            <p>Coba kata kunci atau kategori lainnya.</p>
+        </div>
+    </section>
+
+    <section class="help-banner">
+        <div>
+            <h2>Belum yakin sparepart yang cocok?</h2>
+            <p>Hubungi ComputerFix atau konsultasikan kebutuhan perangkatmu sebelum booking.</p>
+        </div>
+        <a href="../LANDING%20PAGE/index.html#contact" class="btn btn-light">Hubungi Kami</a>
+    </section>
+</main>
+
+<footer>
+
+        <div class="footer-logo">
+            <span>Computer</span>Fix
+        </div>
+
+        <p>© 2026 ComputerFix. All Rights Reserved.</p>
+
+    </footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../assets/auth.js"></script>
+<script src="script.js?v=3"></script>
+</body>
+</html>

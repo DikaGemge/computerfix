@@ -1,0 +1,39 @@
+CARA MENJALANKAN
+1. Taruh folder "computerfix" ke C:\xampp\htdocs\ .
+2. Buka XAMPP Control Panel, Start Apache dan MySQL .
+3. Buka di Chrome:  http://localhost/computerfix/LANDING%20PAGE/index.html
+   (jangan buka langsung dari VS Code nko gaiso nyambung database)
+4. Database dan tabel dibuat OTOMATIS saat halaman pertama dibuka.
+   Database versi lama (tanpa kolom role / user_id) otomatis DIKOSONGKAN sekali
+   dan dibuat ulang. Produk (23 item) diisi otomatis.
+   Mau mengosongkan manual: C:\xampp\mysql\bin\mysql -u root < database\computerfix.sql
+
+MEMBUAT ADMIN PERTAMA
+1. Daftar akun biasa lewat Login > Daftar.
+2. Buka CMD:  C:\xampp\mysql\bin\mysql -u root computerfix
+   lalu jalankan:  UPDATE users SET role = 'admin' WHERE email = 'emailkamu@mail.com';
+3. Logout, lalu login lagi. Admin langsung diarahkan ke Panel Admin
+   (http://localhost/computerfix/ADMIN%20PAGE/index.html).
+4. Admin berikutnya cukup dipilih dari menu Pengguna di panel admin.
+
+ALUR
+Sparepart -> Keranjang -> Booking (isi data, pilih jadwal)
+  -> belum login? ke Login/Daftar, lalu kembali ke Booking (isi form tetap ada)
+  -> Pembayaran (QRIS / DANA / GoPay / ShopeePay, masih SIMULASI)
+  -> Bayar: booking baru tersimpan, stok berkurang, jadwal terkunci
+  -> Admin: Konfirmasi -> Selesai, atau Batalkan (stok dan jadwal kembali)
+
+STATUS BOOKING
+Dibayar (menunggu konfirmasi admin) -> Dikonfirmasi -> Selesai
+Dibatalkan oleh admin (user harus booking ulang)
+
+CATATAN
+- Histori tiap akun terpisah: Fauzi hanya melihat booking Fauzi, Nuril hanya melihat miliknya.
+- Harga selalu dihitung server dari tabel products, bukan dari browser.
+- Pembayaran masih simulasi. Kalau nanti pakai payment gateway asli, bagian bayar harus
+  dipanggil oleh webhook gateway, dan kasus "jadwal/stok diambil orang lain" perlu refund otomatis.
+- Perubahan stok dan role tercatat di tabel stock_log dan role_log.
+
+
+link php myadmin start di terminal bosku
+Start-Process "http://localhost/phpmyadmin"

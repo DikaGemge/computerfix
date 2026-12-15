@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang | ComputerFix</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/theme.css?v=2">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body class="app-page">
+<header>
+        <nav class="navbar">
+
+            <a href="../LANDING%20PAGE/index.html" class="logo" aria-label="ComputerFix">
+                <span class="logo-mark">C</span>
+                <span class="logo-text">Computer<span>Fix</span></span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="../LANDING%20PAGE/index.html">Home</a></li>
+                <li><a href="../SPAREPART%20PAGE/index.html">Sparepart</a></li>
+                <li><a href="../KERANJANG%20PAGE/index.html" class="active">Keranjang <span id="cartCount" class="cart-count">0</span></a></li>
+                <li><a href="../HISTORI%20PAGE/index.html">Histori</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="../LOGIN%20PAGE/login.html" class="nav-login">Login</a>
+                <a href="../BOOKING%20PAGE/index.html" class="nav-button">Booking Servis</a>
+            </div>
+
+        </nav>
+    </header>
+
+<section class="page-hero">
+        <div class="page-hero-inner">
+        <span class="eyebrow">PESANAN KAMU</span>
+        <h1>Keranjang <span>Belanja</span></h1>
+        <p>Periksa sparepart pilihanmu sebelum menentukan jadwal kunjungan. Sparepart bersifat opsional, kamu tetap bisa booking tanpa memilihnya.</p>
+    </div>
+    </section>
+
+<main class="container">
+
+    <div class="cart-layout">
+        <section class="cart-panel">
+            <div class="panel-heading">
+                <h2>Sparepart Pilihan</h2>
+                <span id="itemCount">0 barang</span>
+            </div>
+            <div id="cartItems"></div>
+            <div class="empty-cart" id="emptyCart" hidden>
+                <div class="empty-icon">＋</div>
+                <h3>Keranjangmu masih kosong</h3>
+                <p>Yuk, cari sparepart yang kamu butuhkan, atau langsung booking servis tanpa sparepart.</p>
+                <a class="btn btn-primary" href="../SPAREPART%20PAGE/index.html">Cari Sparepart</a>
+            </div>
+            <a class="back-link" href="../SPAREPART%20PAGE/index.html">← Tambah sparepart lainnya</a>
+        </section>
+
+        <aside class="summary-panel">
+            <h2>Ringkasan Pesanan</h2>
+            <div class="summary-row">
+                <span>Jumlah barang</span>
+                <strong id="summaryQuantity">0</strong>
+            </div>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="summarySubtotal">Rp0</strong>
+            </div>
+            <div class="summary-row">
+                <span>Biaya booking</span>
+                <strong>Rp0</strong>
+            </div>
+            <div class="summary-total">
+                <span>Total sementara</span>
+                <strong id="summaryTotal">Rp0</strong>
+            </div>
+            <p class="summary-note">Total ini belum termasuk biaya servis atau pemasangan jika diperlukan.</p>
+            <button id="bookingButton" class="btn btn-primary full-width">Booking Sekarang →</button>
+            <p class="secure-note">Jadwal dipilih pada langkah berikutnya. Sparepart tidak wajib.</p>
+        </aside>
+    </div>
+</main>
+
+<footer>
+
+        <div class="footer-logo">
+            <span>Computer</span>Fix
+        </div>
+
+        <p>© 2026 ComputerFix. All Rights Reserved.</p>
+
+    </footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../assets/auth.js"></script>
+<script src="script.js?v=4"></script>
+</body>
+</html>

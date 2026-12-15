@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histori | ComputerFix</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/theme.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body class="app-page">
+<header>
+        <nav class="navbar">
+
+            <a href="../LANDING%20PAGE/index.html" class="logo" aria-label="ComputerFix">
+                <span class="logo-mark">C</span>
+                <span class="logo-text">Computer<span>Fix</span></span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="../LANDING%20PAGE/index.html">Home</a></li>
+                <li><a href="../SPAREPART%20PAGE/index.html">Sparepart</a></li>
+                <li><a href="../KERANJANG%20PAGE/index.html">Keranjang</a></li>
+                <li><a href="../HISTORI%20PAGE/index.html" class="active">Histori</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="../LOGIN%20PAGE/login.html" class="nav-login">Login</a>
+                <a href="../BOOKING%20PAGE/index.html" class="nav-button">Booking Servis</a>
+            </div>
+
+        </nav>
+    </header>
+
+<section class="page-hero">
+        <div class="page-hero-inner">
+        <span class="eyebrow">RIWAYAT</span>
+        <h1>Histori <span>Booking &amp; Pembayaran.</span></h1>
+        <p>Semua booking dan pembayaran akunmu ada di sini, di perangkat apa pun kamu login.</p>
+    </div>
+    </section>
+
+<main class="container">
+
+    <form class="lookup" id="searchForm" autocomplete="off">
+        <input type="search" id="searchInput" placeholder="Cari di histori kamu: kode, tanggal, atau status" maxlength="40">
+        <button type="submit" class="btn btn-primary">Cari</button>
+        <button type="button" class="btn btn-ghost" id="resetButton" hidden>Reset</button>
+    </form>
+    <p class="search-info" id="searchInfo" hidden></p>
+
+    <p class="state-message" id="stateMessage">Memuat histori…</p>
+    <div class="history-list" id="historyList"></div>
+</main>
+
+<footer>
+
+        <div class="footer-logo">
+            <span>Computer</span>Fix
+        </div>
+
+        <p>© 2026 ComputerFix. All Rights Reserved.</p>
+
+    </footer>
+
+<div class="nota-modal" id="notaModal" hidden role="dialog" aria-modal="true" aria-labelledby="notaTitle">
+    <div class="nota-backdrop" data-nota-close></div>
+    <div class="nota-dialog">
+        <div class="nota-toolbar">
+            <strong id="notaTitle">Nota pembayaran</strong>
+            <div class="nota-actions">
+                <button type="button" class="btn btn-primary" id="notaPrint">Cetak / Simpan PDF</button>
+                <button type="button" class="btn btn-ghost" data-nota-close>Tutup</button>
+            </div>
+        </div>
+        <div class="nota-scroll">
+            <div class="nota-paper" id="notaPaper"></div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="../assets/auth.js"></script>
+<script src="script.js?v=4"></script>
+</body>
+</html>

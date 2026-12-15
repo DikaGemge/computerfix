@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ComputerFix</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=7">
+</head>
+
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header>
+        <nav class="navbar">
+
+            <a href="#home" class="logo" aria-label="ComputerFix">
+                <span class="logo-mark">C</span>
+                <span class="logo-text">Computer<span>Fix</span></span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Layanan</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="../KERANJANG PAGE/index.html">Keranjang</a></li>
+                <li><a href="../HISTORI PAGE/index.html">Histori</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="../LOGIN PAGE/login.html?mode=daftar" class="nav-login">Login</a>
+                <a href="../BOOKING PAGE/index.html" class="nav-button">Booking Servis</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="home">
+        <div class="hero-inner">
+
+            <div class="hero-content">
+
+                <h1>Membantumu menjaga komputer tetap prima</h1>
+
+                <p class="hero-text">
+                    Perbaikan, upgrade, dan perawatan komputer dalam satu tempat.
+                    Cari sparepart, booking jadwal servis, lalu bayar secara online.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="../BOOKING PAGE/index.html" class="btn-primary">
+                        Booking Sekarang
+                    </a>
+
+                    <a href="../SPAREPART PAGE/index.html" class="btn-link">
+                        Belanja Sparepart
+                    </a>
+
+                    <a href="../KERANJANG PAGE/index.html" class="cta-cart" id="heroCartLink"
+                        aria-label="Keranjang" title="Keranjang">
+                        🛒
+                        <span class="cta-cart-badge" id="heroCartCount" hidden>0</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <img class="hero-img" src="image/pop-gpu.png" alt="Kartu grafis (VGA) komputer">
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ==================== SERVICES ==================== -->
+    <section class="services" id="services">
+        <div class="services-inner">
+
+            <div class="services-intro">
+                <h2>Komputer ngadat? Tenang, kami yang urus.</h2>
+                <p class="quote">
+                    Dari bongkar masalah, naik level, sampai servis rutin — semua
+                    bisa kamu atur dari satu website. Tanpa antre, tanpa ribet.
+                </p>
+
+                <div class="intro-visual" aria-hidden="true">
+                    <img src="image/intro.png" alt="Ilustrasi servis komputer">
+                </div>
+            </div>
+
+            <div class="service-container">
+
+                <!-- REPAIR -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        🔧
+                    </div>
+                    <h3>Ngadat? Kami Bedah</h3>
+                    <p>Blue screen, lemot, atau mati total? Kami lacak biang masalahnya lalu bikin komputermu hidup lagi.</p>
+                </div>
+
+                <!-- UPGRADE -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        💻
+                    </div>
+                    <h3>Naik Level</h3>
+                    <p>Tambah RAM, pasang SSD, atau ganti VGA. Performa melesat tanpa harus beli PC baru.</p>
+                </div>
+
+                <!-- MAINTENANCE -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        🧹
+                    </div>
+                    <h3>Servis Rutin, PC Awet</h3>
+                    <p>Debu dibersihkan, thermal paste diganti, sistem dirapikan. Biar adem, ngebut, dan tahan lama.</p>
+                </div>
+
+                <!-- SPAREPART -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        🛒
+                    </div>
+                    <h3>Belanja Sparepart</h3>
+                    <p>Intip stok dulu, amankan barangnya, tinggal pasang. Nggak perlu lagi keliling dari toko ke toko.</p>
+                </div>
+
+                <!-- BOOKING -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        📅
+                    </div>
+                    <h3>Booking, Bebas Antre</h3>
+                    <p>Pilih jam sesukamu, datang pas giliranmu. Waktumu terlalu berharga buat nunggu.</p>
+                </div>
+
+                <!-- KONSULTASI -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        💬
+                    </div>
+                    <h3>Tanya Dulu, Gratis</h3>
+                    <p>Belum tahu rusaknya di mana? Ceritakan saja gejalanya, kami bantu cari tahu tanpa biaya.</p>
+                    <a href="#contact">Mulai ngobrol →</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== ABOUT ==================== -->
+    <section class="about" id="about">
+        <div class="about-inner">
+
+            <div class="about-image">
+                <div class="about-slider" id="aboutSlider">
+                    <img src="image/1.jpg" class="about-slide active" alt="ComputerFix gambar 1">
+                    <img src="image/2.jpg" class="about-slide" alt="ComputerFix gambar 2">
+                    <button class="about-prev" id="aboutPrev" aria-label="gambar sebelumnya">&#10094;</button>
+                    <button class="about-next" id="aboutNext" aria-label="gambar berikutnya">&#10095;</button>
+                </div>
+            </div>
+
+            <div class="about-content">
+
+                <p class="about-small">TENTANG COMPUTERFIX</p>
+
+                <h2>Kami Siap Membantu Masalah Komputer Anda</h2>
+
+                <p>
+                    ComputerFix adalah website yang menyediakan informasi dan layanan
+                    seputar komputer. Kami membantu pengguna dalam melakukan perbaikan,
+                    perawatan, serta upgrade komputer.
+                </p>
+
+                <p>
+                    Dengan pelayanan yang mudah dan informasi yang jelas, ComputerFix
+                    hadir sebagai solusi untuk berbagai kebutuhan komputer.
+                </p>
+
+                <a href="#contact" class="btn-primary">Hubungi Kami</a>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ==================== CONTACT ==================== -->
+    <section class="contact" id="contact">
+
+        <div class="section-title">
+            <p>CONTACT US</p>
+            <h2>Hubungi ComputerFix</h2>
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-card">
+                <h3>Email</h3>
+                <p>computerfix@gmail.com</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Telepon</h3>
+                <p>0815-5591-9504</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Alamat</h3>
+                <p>SMKN 2 Surabaya</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+
+        <div class="footer-logo">
+            <span>Computer</span>Fix
+        </div>
+
+        <p>© 2026 ComputerFix. All Rights Reserved.</p>
+
+    </footer>
+
+    <div class="flash-toast" id="flashToast" role="status" hidden></div>
+
+    <!-- Badge keranjang, slider About, dan notifikasi pembayaran -->
+    <script src="../assets/auth.js"></script>
+    <script src="script.js?v=4"></script>
+
+</body>
+
+</html>
