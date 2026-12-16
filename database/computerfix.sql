@@ -12,6 +12,7 @@ CREATE DATABASE IF NOT EXISTS computerfix CHARACTER SET utf8mb4 COLLATE utf8mb4_
 USE computerfix;
 
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS slot_hold;
 DROP TABLE IF EXISTS stock_log;
 DROP TABLE IF EXISTS role_log;
 DROP TABLE IF EXISTS payments;
@@ -80,6 +81,19 @@ CREATE TABLE bookings (
   CONSTRAINT fk_booking_user
     FOREIGN KEY (user_id) REFERENCES users (id)
 
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Jam yang sedang dipilih user (belum dibayar). Selama belum kedaluwarsa, user lain
+-- melihat jam itu sebagai "Sedang diproses". Dihapus saat pembayaran selesai.
+CREATE TABLE slot_hold (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  tanggal DATE NOT NULL,
+  jam TIME NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  expires_at DATETIME NOT NULL,
+  UNIQUE KEY uq_slot (tanggal, jam),
+  KEY idx_user (user_id),
+  CONSTRAINT fk_hold_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE booking_items (

@@ -23,6 +23,11 @@ Sparepart -> Keranjang -> Booking (isi data, pilih jadwal)
   -> Bayar: booking baru tersimpan, stok berkurang, jadwal terkunci
   -> Admin: Konfirmasi -> Selesai, atau Batalkan (stok dan jadwal kembali)
 
+JAM BOOKING
+Jam yang dipilih user langsung ditahan (default 10 menit, ubah di backend/config.php: DURASI_TAHAN_MENIT).
+User lain melihat jam itu "Sedang diproses" dan tidak bisa memilihnya. Setelah pembayaran selesai jam berubah
+jadi "Penuh". Kalau user tidak membayar sampai waktunya habis, atau memilih jam lain, jam terbuka lagi.
+
 STATUS BOOKING
 Dibayar (menunggu konfirmasi admin) -> Dikonfirmasi -> Selesai
 Dibatalkan oleh admin (user harus booking ulang)

@@ -230,6 +230,7 @@ document.getElementById("statGrid").addEventListener("click", event => {
     const link = event.target.closest("[data-buka-status]");
     if (!link) return;
     bookingState.status = link.dataset.bukaStatus;
+    bookingState.halaman = 1;
     sinkronChipBooking();
 });
 
@@ -237,8 +238,11 @@ document.getElementById("statGrid").addEventListener("click", event => {
    BOOKING
    ========================================================= */
 
-const bookingState = { status: "semua", q: "" };
+const bookingState = { status: "semua", q: "", halaman: 1 };
+const PER_HALAMAN = 10;   // satu halaman memuat 10 booking
+let bookingData = [];
 const bookingList = document.getElementById("bookingList");
+const bookingPager = document.getElementById("bookingPager");
 const bookingChips = document.getElementById("bookingChips");
 
 function sinkronChipBooking() {
@@ -312,6 +316,29 @@ function barisBooking(b) {
     </article>`;
 }
 
+// tampilkan 10 booking sesuai halaman, lalu gambar tombol halamannya
+function gambarBooking() {
+    const totalHalaman = Math.max(1, Math.ceil(bookingData.length / PER_HALAMAN));
+
+    if (bookingState.halaman > totalHalaman) bookingState.halaman = totalHalaman;
+
+    if (!bookingData.length) {
+        bookingList.innerHTML = '<div class="card"><p class="state-empty">Tidak ada booking untuk filter ini.</p></div>';
+        bookingPager.hidden = true;
+        return;
+    }
+
+    const awal = (bookingState.halaman - 1) * PER_HALAMAN;
+
+    bookingList.innerHTML = bookingData.slice(awal, awal + PER_HALAMAN).map(barisBooking).join("");
+
+    buatPager(bookingPager, bookingData.length, bookingState.halaman, PER_HALAMAN, halaman => {
+        bookingState.halaman = halaman;
+        gambarBooking();
+        bookingChips.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
 async function muatBooking() {
     sinkronChipBooking();
 
@@ -319,12 +346,12 @@ async function muatBooking() {
         const qs = new URLSearchParams({ status: bookingState.status, q: bookingState.q });
         const d = await api("admin_booking.php?" + qs.toString());
 
-        bookingList.innerHTML = d.booking.length
-            ? d.booking.map(barisBooking).join("")
-            : '<div class="card"><p class="state-empty">Tidak ada booking untuk filter ini.</p></div>';
+        bookingData = d.booking;
+        gambarBooking();
     } catch (error) {
         console.error(error);
         bookingList.innerHTML = '<div class="card"><p class="state-empty">' + esc(error.message) + "</p></div>";
+        bookingPager.hidden = true;
     }
 }
 
@@ -332,11 +359,13 @@ bookingChips.addEventListener("click", event => {
     const chip = event.target.closest(".chip");
     if (!chip) return;
     bookingState.status = chip.dataset.status;
+    bookingState.halaman = 1;
     muatBooking();
 });
 
 document.getElementById("bookingSearch").addEventListener("input", debounce(event => {
     bookingState.q = event.target.value.trim();
+    bookingState.halaman = 1;
     muatBooking();
 }, 300));
 

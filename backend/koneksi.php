@@ -47,7 +47,7 @@ $versiLama =
 
 if ($versiLama) {
     mysqli_query($conn, "SET FOREIGN_KEY_CHECKS = 0");
-    foreach (['stock_log', 'role_log', 'payments', 'booking_items', 'bookings', 'products', 'users'] as $t) {
+    foreach (['slot_hold', 'stock_log', 'role_log', 'payments', 'booking_items', 'bookings', 'products', 'users'] as $t) {
         mysqli_query($conn, "DROP TABLE IF EXISTS `$t`");
     }
     mysqli_query($conn, "SET FOREIGN_KEY_CHECKS = 1");
@@ -98,6 +98,19 @@ mysqli_query($conn, "CREATE TABLE IF NOT EXISTS bookings (
   KEY idx_user (user_id),
   KEY idx_status (status),
   CONSTRAINT fk_booking_user FOREIGN KEY (user_id) REFERENCES users (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+// Jam yang sedang dipilih user (belum dibayar). Selama belum kedaluwarsa, user lain
+// melihat jam itu sebagai "Sedang diproses". Dihapus saat pembayaran selesai.
+mysqli_query($conn, "CREATE TABLE IF NOT EXISTS slot_hold (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  tanggal DATE NOT NULL,
+  jam TIME NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  expires_at DATETIME NOT NULL,
+  UNIQUE KEY uq_slot (tanggal, jam),
+  KEY idx_user (user_id),
+  CONSTRAINT fk_hold_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
 mysqli_query($conn, "CREATE TABLE IF NOT EXISTS booking_items (

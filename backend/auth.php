@@ -105,3 +105,80 @@ function dataUserPublik(array $u): array
         'role'  => $u['role']
     ];
 }
+
+/* ---------- penahanan jam booking ---------- */
+
+// Jam yang dipilih user ditahan DURASI_TAHAN_MENIT menit. Selama itu user lain
+// melihat "Sedang diproses". Tahanan hilang saat user memilih jam lain, waktunya
+// habis, atau pembayaran selesai (setelah itu jam berstatus "Penuh").
+// Mengembalikan null kalau berhasil, atau pesan alasan kalau gagal.
+function tahanSlot(mysqli $conn, int $userId, string $tanggal, string $jam): ?string
+{
+    $jamDb = $jam . ':00';
+
+    dbUbah($conn, 'DELETE FROM slot_hold WHERE expires_at <= NOW()');
+
+    $penuh = dbSatu(
+        $conn,
+        "SELECT id FROM bookings WHERE tanggal = ? AND jam = ? AND status <> 'dibatalkan'",
+        'ss',
+        [$tanggal, $jamDb]
+    );
+    if ($penuh) {
+        return 'Jam ini sudah penuh. Pilih jam lain.';
+    }
+
+    $berhasil = false;
+    try {
+        dbUbah(
+            $conn,
+            'INSERT INTO slot_hold (tanggal, jam, user_id, expires_at)
+             VALUES (?, ?, ?, DATE_ADD(NOW(), INTERVAL ? MINUTE))',
+            'ssii',
+            [$tanggal, $jamDb, $userId, DURASI_TAHAN_MENIT]
+        );
+        $berhasil = true;
+    } catch (RuntimeException $e) {
+        if ($e->getCode() !== 1062) {
+            throw $e;
+        }
+    }
+
+    if (!$berhasil) {
+        // jam ini sudah ditahan: boleh kalau milik user ini sendiri (waktunya diperpanjang)
+        $ada = dbSatu(
+            $conn,
+            'SELECT user_id FROM slot_hold WHERE tanggal = ? AND jam = ?',
+            'ss',
+            [$tanggal, $jamDb]
+        );
+        if (!$ada) {
+            return 'Jadwal baru saja berubah. Coba pilih jam lagi.';
+        }
+        if ((int)$ada['user_id'] !== $userId) {
+            return 'Jam ini sedang diproses pengguna lain. Pilih jam lain.';
+        }
+        dbUbah(
+            $conn,
+            'UPDATE slot_hold SET expires_at = DATE_ADD(NOW(), INTERVAL ? MINUTE)
+             WHERE tanggal = ? AND jam = ? AND user_id = ?',
+            'issi',
+            [DURASI_TAHAN_MENIT, $tanggal, $jamDb, $userId]
+        );
+    }
+
+    // satu user hanya menahan satu jam: lepas tahanan lainnya
+    dbUbah(
+        $conn,
+        'DELETE FROM slot_hold WHERE user_id = ? AND NOT (tanggal = ? AND jam = ?)',
+        'iss',
+        [$userId, $tanggal, $jamDb]
+    );
+
+    return null;
+}
+
+function lepasSlot(mysqli $conn, int $userId): void
+{
+    dbUbah($conn, 'DELETE FROM slot_hold WHERE user_id = ?', 'i', [$userId]);
+}

@@ -88,14 +88,11 @@ try {
         ];
     }
 
-    $terisi = dbSatu(
-        $conn,
-        "SELECT id FROM bookings WHERE tanggal = ? AND jam = ? AND status <> 'dibatalkan'",
-        'ss',
-        [$tanggal, $jam . ':00']
-    );
-    if ($terisi) {
-        tolak(409, 'Jadwal sudah dipesan. Pilih jam lain.');
+    // jam ditahan untuk user ini (atau diperpanjang kalau sudah ditahan olehnya).
+    // Ditolak kalau jam sudah penuh atau sedang diproses user lain.
+    $alasan = tahanSlot($conn, $user['id'], $tanggal, $jam);
+    if ($alasan !== null) {
+        tolak(409, $alasan);
     }
 } catch (RuntimeException $e) {
     error_log('ComputerFix draft error: ' . $e->getMessage());

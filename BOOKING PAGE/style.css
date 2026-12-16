@@ -65,6 +65,15 @@
 .time-slot.taken small {
     color: var(--danger);
 }
+.time-slot.processing {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-color: #fcd34d;
+    cursor: not-allowed;
+}
+.time-slot.processing small {
+    color: var(--warn);
+}
 
 .customer-fields {
     margin-top: 32px;

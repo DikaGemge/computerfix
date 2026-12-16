@@ -4,6 +4,11 @@ const searchForm = document.getElementById("searchForm");
 const searchInput = document.getElementById("searchInput");
 const searchInfo = document.getElementById("searchInfo");
 const resetButton = document.getElementById("resetButton");
+const pagerEl = document.getElementById("historyPager");
+
+const PER_HALAMAN = 10;   // satu halaman memuat 10 pesanan
+let daftarTampil = [];
+let halamanSekarang = 1;
 
 let allHistory = [];
 let merchantInfo = { merchant: "COMPUTERFIX", nmid: "" };
@@ -160,14 +165,32 @@ const EMPTY_DEFAULT =
     'Belum ada histori. <a href="../BOOKING%20PAGE/index.html">Buat booking →</a>';
 
 function showList(list, emptyHtml) {
+    daftarTampil = list;
+    halamanSekarang = 1;
+
     if (list.length === 0) {
         stateEl.hidden = false;
         stateEl.innerHTML = emptyHtml;
         listEl.innerHTML = "";
+        pagerEl.hidden = true;
         return;
     }
+
     stateEl.hidden = true;
-    listEl.innerHTML = list.map(card).join("");
+    gambarHalaman();
+}
+
+// tampilkan 10 pesanan sesuai halaman, lalu gambar tombol halamannya
+function gambarHalaman() {
+    const awal = (halamanSekarang - 1) * PER_HALAMAN;
+
+    listEl.innerHTML = daftarTampil.slice(awal, awal + PER_HALAMAN).map(card).join("");
+
+    buatPager(pagerEl, daftarTampil.length, halamanSekarang, PER_HALAMAN, halaman => {
+        halamanSekarang = halaman;
+        gambarHalaman();
+        searchForm.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 }
 
 function setInfo(text) {

@@ -8,6 +8,8 @@ const toast = document.getElementById("toast");
 
 let selectedTime = "";
 let toastTimer;
+let menahanJam = false;          // true selama permintaan "tahan jam" berjalan
+const JEDA_SEGARKAN = 5000;      // jadwal dicek ulang tiap 5 detik
 
 const times = Array.from({ length: 13 }, (_, i) =>
     String(i + 8).padStart(2, "0") + ":00"
@@ -79,6 +81,55 @@ function escapeHTML(value) {
     })[char]);
 }
 
+async function ambilJadwal(date) {
+    const response = await fetch(
+        `../backend/cek_jadwal.php?tanggal=${encodeURIComponent(date)}`
+    );
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+        throw new Error(data.message || "Gagal mengambil jadwal.");
+    }
+
+    return data;
+}
+
+// Tiga keadaan jam: Penuh (sudah dibayar), Sedang diproses (ditahan user lain), Tersedia
+function gambarJam(data) {
+    const penuh = data.terisi || [];
+    const diproses = data.diproses || [];
+
+    timeGrid.innerHTML = times.map(time => {
+        let kelas = "";
+        let label = "Tersedia";
+        let mati = false;
+
+        if (penuh.includes(time)) {
+            kelas = "taken";
+            label = "Penuh";
+            mati = true;
+        } else if (diproses.includes(time)) {
+            kelas = "processing";
+            label = "Sedang diproses";
+            mati = true;
+        } else if (time === selectedTime) {
+            kelas = "selected";
+        }
+
+        return `
+            <button
+                type="button"
+                class="time-slot ${kelas}"
+                data-time="${time}"
+                ${mati ? "disabled" : ""}
+            >
+                ${time}
+                <small>${label}</small>
+            </button>
+        `;
+    }).join("");
+}
+
 async function renderTimes() {
     const date = dateInput.value;
 
@@ -108,35 +159,11 @@ async function renderTimes() {
     timeNote.textContent = "Memeriksa jadwal...";
 
     try {
-        const response = await fetch(
-            `../backend/cek_jadwal.php?tanggal=${encodeURIComponent(date)}`
-        );
-
-        const data = await response.json();
-
-        if (!response.ok || !data.success) {
-            throw new Error(data.message || "Gagal mengambil jadwal.");
-        }
+        const data = await ambilJadwal(date);
 
         if (dateInput.value !== date) return;
 
-        const terisi = data.terisi || [];
-
-        timeGrid.innerHTML = times.map(time => {
-            const booked = terisi.includes(time);
-
-            return `
-                <button
-                    type="button"
-                    class="time-slot ${booked ? "taken" : ""}"
-                    data-time="${time}"
-                    ${booked ? "disabled" : ""}
-                >
-                    ${time}
-                    <small>${booked ? "Terisi" : "Tersedia"}</small>
-                </button>
-            `;
-        }).join("");
+        gambarJam(data);
 
         timeNote.textContent =
             "Pilih salah satu jam yang masih tersedia.";
@@ -146,6 +173,44 @@ async function renderTimes() {
             "Jadwal gagal dimuat. Periksa koneksi PHP dan database.";
         showToast("Gagal mengambil jadwal dari database.");
     }
+}
+
+// Dicek ulang otomatis supaya "Sedang diproses" / "Penuh" muncul tanpa refresh halaman
+async function segarkanJadwal() {
+    const date = dateInput.value;
+
+    if (!date || menahanJam || document.hidden) return;
+    if (date < getToday() || !isWeekday(date)) return;
+
+    try {
+        const data = await ambilJadwal(date);
+
+        if (dateInput.value !== date || menahanJam) return;
+
+        // jam pilihanku sudah tidak ditahan lagi (waktu habis)
+        if (selectedTime && data.milikku !== selectedTime) {
+            selectedTime = "";
+            document.getElementById("summaryTime").textContent = "Belum dipilih";
+            timeNote.textContent = "Pilih salah satu jam yang masih tersedia.";
+            showToast("Waktu penahanan jam habis. Silakan pilih jam lagi.");
+        }
+
+        gambarJam(data);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+// melepas jam yang sedang ditahan (dipanggil saat tanggal diganti)
+function lepaskanJam() {
+    if (!selectedTime) return;
+
+    fetch("../backend/tahan_jadwal.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lepas: true }),
+        keepalive: true
+    }).catch(() => { /* abaikan, tahanan akan habis sendiri */ });
 }
 
 function renderSummary() {
@@ -181,22 +246,66 @@ function renderSummary() {
         : "<p class='no-items'>Belum ada sparepart di keranjang.</p>";
 }
 
-timeGrid.addEventListener("click", event => {
+timeGrid.addEventListener("click", async event => {
     const button = event.target.closest("button[data-time]");
 
-    if (!button || button.disabled) return;
+    if (!button || button.disabled || menahanJam) return;
 
-    selectedTime = button.dataset.time;
+    const time = button.dataset.time;
 
-    document.querySelectorAll(".time-slot").forEach(slot => {
-        slot.classList.remove("selected");
-    });
+    // jam hanya bisa ditahan oleh user yang login
+    const user = await window.cfAuth.ready;
 
-    button.classList.add("selected");
-    document.getElementById("summaryTime").textContent = selectedTime;
+    if (!user) {
+        selectedTime = time;
+        keHalamanLogin();
+        return;
+    }
+
+    menahanJam = true;
+
+    try {
+        const response = await fetch("../backend/tahan_jadwal.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ tanggal: dateInput.value, jam: time })
+        });
+        const data = await response.json();
+
+        if (response.status === 401) {
+            selectedTime = time;
+            keHalamanLogin();
+            return;
+        }
+
+        if (!response.ok || !data.success) {
+            showToast(data.message || "Jam ini tidak bisa dipilih.");
+            menahanJam = false;
+            await segarkanJadwal();
+            return;
+        }
+
+        selectedTime = time;
+
+        document.querySelectorAll(".time-slot").forEach(slot => {
+            slot.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+        document.getElementById("summaryTime").textContent = selectedTime;
+        timeNote.textContent =
+            "Jam " + time + " ditahan untukmu selama " + data.menit +
+            " menit. Selesaikan pembayaran sebelum waktunya habis.";
+    } catch (error) {
+        console.error(error);
+        showToast("Gagal terhubung ke server. Buka website lewat localhost.");
+    } finally {
+        menahanJam = false;
+    }
 });
 
 dateInput.addEventListener("change", () => {
+    lepaskanJam();
     renderTimes();
     renderSummary();
 });
@@ -339,7 +448,7 @@ confirmButton.addEventListener("click", async () => {
             showToast(data.message || "Gagal menyiapkan pembayaran.");
 
             if (response.status === 409) {
-                renderTimes();
+                segarkanJadwal();
             }
 
             return;
@@ -359,6 +468,7 @@ confirmButton.addEventListener("click", async () => {
 
 renderTimes();
 renderSummary();
+setInterval(segarkanJadwal, JEDA_SEGARKAN);
 
 // isi otomatis nama dari akun, lalu pulihkan form kalau user baru kembali dari login
 window.cfAuth.ready.then(async user => {

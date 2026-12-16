@@ -89,6 +89,17 @@ try {
     $jamDb       = $draft['jam'] . ':00';
     $slot        = $draft['tanggal'] . ' ' . $draft['jam'];
 
+    // jam yang sedang ditahan user lain tidak boleh dibayar oleh user ini
+    $tahan = dbSatu(
+        $conn,
+        'SELECT user_id FROM slot_hold WHERE tanggal = ? AND jam = ? AND expires_at > NOW() FOR UPDATE',
+        'ss',
+        [$draft['tanggal'], $jamDb]
+    );
+    if ($tahan && (int)$tahan['user_id'] !== $user['id']) {
+        throw new PembayaranDitolak('Jam ini sedang diproses pengguna lain. Silakan pilih jam lain.');
+    }
+
     try {
         dbUbah(
             $conn,
@@ -108,6 +119,10 @@ try {
         }
         throw $e;
     }
+
+    // jam sudah resmi terisi, tahanannya tidak diperlukan lagi (jam berubah jadi "Penuh")
+    dbUbah($conn, 'DELETE FROM slot_hold WHERE tanggal = ? AND jam = ?', 'ss', [$draft['tanggal'], $jamDb]);
+    lepasSlot($conn, $user['id']);
 
     // 3) item, kurangi stok, catat log stok
     foreach ($itemFinal as $it) {
