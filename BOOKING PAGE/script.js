@@ -213,17 +213,27 @@ async function segarkanJadwal() {
     if (date < getToday() || !isWeekday(date)) return;
 
     try {
-        const data = await ambilJadwal(date);
+        let data = await ambilJadwal(date);
 
         if (dateInput.value !== date || menahanJam) return;
 
-        // jam pilihanku sudah tidak ditahan lagi (waktu habis)
-        if (selectedTime && data.milikku !== selectedTime) {
-            selectedTime = "";
-            document.getElementById("summaryTime").textContent = "Belum dipilih";
-            timeNote.textContent = "Pilih salah satu jam yang masih tersedia.";
-            showToast("Waktu penahanan jam habis. Silakan pilih jam lagi.");
+        if (data.milikku && data.milikku !== selectedTime) {
+            // jam yang kutahan berubah (misalnya dipilih dari tab lain)
+            pakaiJamku(data);
+        } else if (selectedTime) {
+            // tahanan diperpanjang; kalau sudah habis dicoba diambil lagi
+            const berhasil = await perpanjangJam(date, selectedTime);
+
+            if (!berhasil) {
+                selectedTime = "";
+                document.getElementById("summaryTime").textContent = "Belum dipilih";
+                timeNote.textContent = "Pilih salah satu jam yang masih tersedia.";
+                showToast("Jam yang kamu pilih sudah diambil orang lain. Silakan pilih jam lagi.");
+                data = await ambilJadwal(date);
+            }
         }
+
+        if (dateInput.value !== date || menahanJam) return;
 
         gambarJam(data);
     } catch (error) {
