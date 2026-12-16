@@ -17,6 +17,7 @@ MEMBUAT ADMIN PERTAMA
 4. Admin berikutnya cukup dipilih dari menu Pengguna di panel admin.
 
 ALUR
+
 Sparepart -> Keranjang -> Booking (isi data, pilih jadwal)
   -> belum login? ke Login/Daftar, lalu kembali ke Booking (isi form tetap ada)
   -> Pembayaran (QRIS / DANA / GoPay / ShopeePay, masih SIMULASI)
