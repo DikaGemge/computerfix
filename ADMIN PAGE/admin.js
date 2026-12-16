@@ -177,6 +177,48 @@ function setBadgeNav(jumlah) {
     badge.hidden = !(jumlah > 0);
 }
 
+// "Jadwal hari ini" ditampilkan 5 per halaman supaya tidak perlu scroll panjang
+const JADWAL_PER_HALAMAN = 5;
+let jadwalData = [];
+let jadwalHalaman = 1;
+
+function gambarJadwalHariIni() {
+    const totalHalaman = Math.max(1, Math.ceil(jadwalData.length / JADWAL_PER_HALAMAN));
+    jadwalHalaman = Math.min(Math.max(1, jadwalHalaman), totalHalaman);
+
+    const awal = (jadwalHalaman - 1) * JADWAL_PER_HALAMAN;
+    const tampil = jadwalData.slice(awal, awal + JADWAL_PER_HALAMAN);
+
+    // baris kosong tak terlihat mengisi sisa halaman terakhir, supaya tinggi daftar
+    // tetap sama dan tombol halaman tidak naik ke atas
+    const kosong = jadwalData.length > JADWAL_PER_HALAMAN
+        ? Array(JADWAL_PER_HALAMAN - tampil.length).fill(`
+            <div class="mini-row mini-row-kosong" aria-hidden="true">
+                <div><strong>-</strong><br><span>-</span></div>
+                <span class="badge">-</span>
+            </div>`).join("")
+        : "";
+
+    document.getElementById("jadwalHariIni").innerHTML = tampil.length
+        ? tampil.map(b => `
+            <div class="mini-row">
+                <div><strong>${esc(b.jam)}</strong> · ${esc(b.nama)}<br><span>${esc(b.kode_booking)}</span></div>
+                <span class="badge st-${esc(b.status)}">${STATUS_LABEL[b.status] || esc(b.status)}</span>
+            </div>`).join("") + kosong
+        : '<p class="state-empty">Tidak ada jadwal hari ini.</p>';
+
+    buatPager(
+        document.getElementById("jadwalPager"),
+        jadwalData.length,
+        jadwalHalaman,
+        JADWAL_PER_HALAMAN,
+        halaman => {
+            jadwalHalaman = halaman;
+            gambarJadwalHariIni();
+        }
+    );
+}
+
 async function muatDashboard() {
     try {
         const d = await api("admin_dashboard.php");
@@ -204,13 +246,8 @@ async function muatDashboard() {
                 <a href="#pengguna">Kelola →</a>
             </div>`;
 
-        document.getElementById("jadwalHariIni").innerHTML = d.jadwal_hari_ini.length
-            ? d.jadwal_hari_ini.map(b => `
-                <div class="mini-row">
-                    <div><strong>${esc(b.jam)}</strong> · ${esc(b.nama)}<br><span>${esc(b.kode_booking)}</span></div>
-                    <span class="badge st-${esc(b.status)}">${STATUS_LABEL[b.status] || esc(b.status)}</span>
-                </div>`).join("")
-            : '<p class="state-empty">Tidak ada jadwal hari ini.</p>';
+        jadwalData = d.jadwal_hari_ini;
+        gambarJadwalHariIni();
 
         document.getElementById("stokMenipis").innerHTML = d.stok_menipis.length
             ? d.stok_menipis.map(p => `

@@ -127,7 +127,20 @@
     display: block;
 }
 
+/* tombol halaman di dalam kartu dashboard: lebih rapat */
+.card .pager {
+    margin: 14px 0 0;
+}
+
 .section-head {
+    /* menimpa aturan global "header" di theme.css (latar gelap + sticky) */
+    position: static;
+    z-index: auto;
+    background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+    color: #fff;
+    padding: 22px 26px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -140,10 +153,11 @@
     font-size: 26px;
     font-weight: 600;
     letter-spacing: -.5px;
+    color: #fff;
 }
 
 .section-head p {
-    color: var(--muted);
+    color: rgba(255, 255, 255, .82);
     font-size: 13px;
 }
 
@@ -260,6 +274,10 @@
 
 .mini-row:last-child {
     border-bottom: 0;
+}
+
+.mini-row-kosong {
+    visibility: hidden;
 }
 
 .mini-row span {

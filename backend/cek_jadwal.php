@@ -14,6 +14,9 @@ if (!$date || $date->format('Y-m-d') !== $tanggal) {
 }
 
 $user = userSekarang($conn);
+session_write_close(); // lepas kunci session supaya polling tidak saling menunggu
+header('Cache-Control: no-store, no-cache, must-revalidate');
+header('Pragma: no-cache');
 
 try {
     $rows = dbSemua(
@@ -55,7 +58,6 @@ jsonOut(200, [
     'tanggal'  => $tanggal,
     'terisi'   => $terisi,
     'diproses' => $diproses,
-    'milikku'  => $milikku
-     'menit'    => DURASI_TAHAN_MENIT
+    'milikku'  => $milikku,
+    'menit'    => DURASI_TAHAN_MENIT
 ]);
-

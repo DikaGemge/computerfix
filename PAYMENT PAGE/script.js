@@ -188,7 +188,7 @@ async function loadPayment() {
 // Kalau halaman ditutup / ditinggalkan, jam otomatis terbuka lagi untuk orang lain.
 function jagaJam(tanggal, jam) {
     setInterval(() => {
-        if (document.hidden || !successPanel.hidden) return;
+        if (!successPanel.hidden) return;
 
         fetch("../backend/tahan_jadwal.php", {
             method: "POST",

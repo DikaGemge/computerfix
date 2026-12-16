@@ -9,7 +9,7 @@ const toast = document.getElementById("toast");
 let selectedTime = "";
 let toastTimer;
 let menahanJam = false;          // true selama permintaan "tahan jam" berjalan
-const JEDA_SEGARKAN = 5000;      // jadwal dicek ulang tiap 5 detik
+const JEDA_SEGARKAN = 2000;      // jadwal dicek ulang tiap 2 detik
 
 const times = Array.from({ length: 13 }, (_, i) =>
     String(i + 8).padStart(2, "0") + ":00"
@@ -83,7 +83,8 @@ function escapeHTML(value) {
 
 async function ambilJadwal(date) {
     const response = await fetch(
-        `../backend/cek_jadwal.php?tanggal=${encodeURIComponent(date)}`
+        `../backend/cek_jadwal.php?tanggal=${encodeURIComponent(date)}&_=${Date.now()}`,
+        { cache: "no-store" }
     );
     const data = await response.json();
 
@@ -140,6 +141,7 @@ function gambarJam(data) {
             mati = true;
         } else if (time === selectedTime) {
             kelas = "selected";
+            label = "Dipilih";
         }
 
         return `
@@ -206,13 +208,16 @@ async function renderTimes() {
 }
 
 // Dicek ulang otomatis supaya "Sedang diproses" / "Penuh" muncul tanpa refresh halaman
+let segarkanBerjalan = false;   // cegah dua pengecekan berjalan bersamaan
+
 async function segarkanJadwal() {
     const date = dateInput.value;
 
-    if (!date || menahanJam || document.hidden) return;
+    if (!date || menahanJam || segarkanBerjalan) return;
     if (date < getToday() || !isWeekday(date)) return;
 
     try {
+        segarkanBerjalan = true;
         let data = await ambilJadwal(date);
 
         if (dateInput.value !== date || menahanJam) return;
@@ -238,6 +243,8 @@ async function segarkanJadwal() {
         gambarJam(data);
     } catch (error) {
         console.error(error);
+    } finally {
+        segarkanBerjalan = false;
     }
 }
 
@@ -507,6 +514,12 @@ confirmButton.addEventListener("click", async () => {
 renderTimes();
 renderSummary();
 setInterval(segarkanJadwal, JEDA_SEGARKAN);
+
+// begitu tab/jendela dibuka lagi, langsung segarkan (timer di tab tersembunyi diperlambat browser)
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) segarkanJadwal();
+});
+window.addEventListener("focus", segarkanJadwal);
 
 // isi otomatis nama dari akun, lalu pulihkan form kalau user baru kembali dari login
 window.cfAuth.ready.then(async user => {
