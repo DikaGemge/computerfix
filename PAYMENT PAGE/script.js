@@ -177,12 +177,26 @@ async function loadPayment() {
 
         payLayout.hidden = false;
         pilihMetode(metode);
+        jagaJam(d.tanggal, d.jam);
     } catch (error) {
         console.error(error);
         showState("Gagal terhubung ke server. Buka website lewat localhost (XAMPP).", false);
     }
 }
 
+// Jam hanya ditahan sebentar, jadi selama halaman pembayaran terbuka tahanannya diperpanjang.
+// Kalau halaman ditutup / ditinggalkan, jam otomatis terbuka lagi untuk orang lain.
+function jagaJam(tanggal, jam) {
+    setInterval(() => {
+        if (document.hidden || !successPanel.hidden) return;
+
+        fetch("../backend/tahan_jadwal.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ tanggal, jam })
+        }).catch(() => { /* abaikan */ });
+    }, 20000);
+}
 function showSuccess(data) {
     payLayout.hidden = true;
     stateMessage.hidden = true;

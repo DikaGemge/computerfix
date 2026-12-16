@@ -4,7 +4,7 @@ const BIAYA_BOOKING = 10000;   // biaya booking tetap (Rp). Isi 0 untuk menghapu
 const NAMA_MERCHANT = 'COMPUTERFIX SURABAYA';
 const NMID          = 'ID1026400000001'; // NMID contoh (simulasi)
 const BATAS_STOK_MENIPIS = 4;  // stok <= angka ini dianggap menipis
-const DURASI_TAHAN_MENIT = 10; // jam yang dipilih user ditahan sebanyak ini menit sampai pembayaran selesai
+const DURASI_TAHAN_MENIT = 1; // jam yang dipilih user ditahan sebanyak ini menit sampai pembayaran selesai
 
 date_default_timezone_set('Asia/Jakarta');
 

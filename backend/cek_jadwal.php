@@ -56,4 +56,6 @@ jsonOut(200, [
     'terisi'   => $terisi,
     'diproses' => $diproses,
     'milikku'  => $milikku
+     'menit'    => DURASI_TAHAN_MENIT
 ]);
+

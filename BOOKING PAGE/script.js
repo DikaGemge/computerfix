@@ -93,6 +93,32 @@ async function ambilJadwal(date) {
 
     return data;
 }
+ 
+function pesanTahan(time, menit) {
+    return "Jam " + time + " ditahan untukmu. Jam terbuka lagi kalau kamu " +
+        "meninggalkan halaman ini lebih dari " + menit + " menit.";
+}
+
+// jam yang sudah kutahan (misalnya dari tab lain) ikut tampil sebagai pilihanku
+function pakaiJamku(data) {
+    selectedTime = data.milikku;
+    document.getElementById("summaryTime").textContent = selectedTime;
+    timeNote.textContent = pesanTahan(selectedTime, data.menit);
+}
+
+// minta server menahan / memperpanjang jam. true kalau berhasil
+async function perpanjangJam(date, time) {
+    try {
+        const response = await fetch("../backend/tahan_jadwal.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ tanggal: date, jam: time })
+        });
+        return response.ok;
+    } catch (error) {
+        return false;
+    }
+}
 
 // Tiga keadaan jam: Penuh (sudah dibayar), Sedang diproses (ditahan user lain), Tersedia
 function gambarJam(data) {
@@ -163,10 +189,14 @@ async function renderTimes() {
 
         if (dateInput.value !== date) return;
 
+        if (data.milikku) pakaiJamku(data);
+
         gambarJam(data);
 
-        timeNote.textContent =
-            "Pilih salah satu jam yang masih tersedia.";
+        if (!data.milikku) {
+            timeNote.textContent =
+                "Pilih salah satu jam yang masih tersedia.";
+        }
     } catch (error) {
         console.error(error);
         timeNote.textContent =
@@ -293,9 +323,7 @@ timeGrid.addEventListener("click", async event => {
 
         button.classList.add("selected");
         document.getElementById("summaryTime").textContent = selectedTime;
-        timeNote.textContent =
-            "Jam " + time + " ditahan untukmu selama " + data.menit +
-            " menit. Selesaikan pembayaran sebelum waktunya habis.";
+        timeNote.textContent = pesanTahan(time, data.menit);
     } catch (error) {
         console.error(error);
         showToast("Gagal terhubung ke server. Buka website lewat localhost.");
